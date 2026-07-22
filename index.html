@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="is-locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9bccf">
+  <meta name="description" content="دعوة تخرج توجيهي — قالب بنفسج النجاح">
+  <title>بنفسج النجاح — دعوة تخرج توجيهي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- الخطوط غير حاجبة للعرض: تُحمَّل كـ preload ثم تُحوَّل إلى stylesheet،
+       مع نسخة noscript احتياطية. الخط نفسه لم يتغيّر (Cairo + Playfair). -->
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:wght@600&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:wght@600&display=swap">
+  </noscript>
+
+  <link rel="stylesheet" href="css/invitation.css">
+
+  <!-- بدون JavaScript: فكّ قفل التمرير وأظهر كل المحتوى، وعطّل زر الخريطة
+       الشفاف (لا JS يضبط رابطه، فلا يفتح تبويبًا مكررًا للصفحة) -->
+  <noscript>
+    <style>
+      html.is-locked, html.is-locked body { overflow: auto !important; height: auto !important; }
+      .reveal, .countdown__unit { opacity: 1 !important; transform: none !important; }
+      .hotspot--map { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       TawjihiLavenderInvitation — الصفحة كاملة (إطار موبايل مركزي)
+
+       كل سكشن = .scene يحوي لوحة .scene__canvas بنسبة صورة
+       التصميم (941×1672). داخل اللوحة:
+         • طبقات الصور  .scene__layer   (حاليًا صورة واحدة لكل سكشن،
+           ولاحقًا تُستبدل بعدة طبقات PNG فوق بعضها دون تغيير البنية)
+         • طبقة التفاعل .scene__hotspots (أزرار/عدّاد فوق التصميم)
+       ════════════════════════════════════════════════════════════ -->
+  <main class="page" id="invitation">
+
+    <!-- ─────────────── Section 1: OpeningSection ───────────────
+         شاشة الافتتاح — تملأ الشاشة، والتمرير مقفول قبل الضغط -->
+    <section id="opening" class="scene scene--opening" aria-label="شاشة افتتاح الدعوة">
+      <div class="scene__canvas">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_opening.png"
+             alt="مغلّف الدعوة — دعوة تخرج توجيهي"
+             width="941" height="1672"
+             fetchpriority="high" decoding="async" draggable="false">
+
+        <!-- توهّج ناعم فوق منطقة الفتح + طبقة تلاشٍ أمامية -->
+        <div class="scene__fx scene__fx--open-glow" aria-hidden="true"></div>
+        <div class="scene__veil" aria-hidden="true"></div>
+
+        <div class="scene__hotspots">
+          <!-- InteractiveHotspot: فوق بطاقة «اضغطي لفتح الدعوة» في التصميم -->
+          <button type="button" class="hotspot hotspot--open" id="open-invitation"
+                  aria-label="اضغطي لفتح الدعوة"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── Section 2: GraduateSection ───────────────
+         اسم كايلا والاحتفال بنجاحها -->
+    <section id="graduate" class="scene scene--graduate" aria-label="اسم الخرّيجة">
+      <div class="scene__canvas reveal reveal--fade-up">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_graduate.png"
+             alt="شاشة اسم الخرّيجة والاحتفال بنجاحها"
+             width="941" height="1672"
+             loading="lazy" decoding="async" draggable="false">
+      </div>
+    </section>
+
+    <!-- ─────────────── Section 3: EventDetailsSection ───────────────
+         تاريخ ووقت ومكان المناسبة -->
+    <section id="event-details" class="scene scene--details" aria-label="تفاصيل المناسبة">
+      <div class="scene__canvas reveal reveal--scale">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_event-details.png"
+             alt="شاشة تفاصيل المناسبة: التاريخ والوقت والمكان"
+             width="941" height="1672"
+             loading="lazy" decoding="async" draggable="false">
+      </div>
+    </section>
+
+    <!-- ─────────────── Section 4: CountdownSection ───────────────
+         عدّاد تنازلي حقيقي (نص HTML) فوق بطاقات العدّاد في التصميم -->
+    <section id="countdown" class="scene scene--countdown" aria-label="العد التنازلي">
+      <div class="scene__canvas reveal reveal--fade">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_countdown.png"
+             alt="شاشة العد التنازلي حتى موعد الحفل"
+             width="941" height="1672"
+             loading="lazy" decoding="async" draggable="false">
+
+        <div class="scene__hotspots">
+          <!-- ترتيب الوحدات يطابق التصميم من اليسار إلى اليمين: يوم → ثانية -->
+          <div class="countdown" id="countdown-timer" dir="ltr" role="timer"
+               aria-label="العد التنازلي حتى موعد الحفل">
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="days">--</span>
+              <span class="countdown__label">يوم</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="hours">--</span>
+              <span class="countdown__label">ساعة</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="minutes">--</span>
+              <span class="countdown__label">دقيقة</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="seconds">--</span>
+              <span class="countdown__label">ثانية</span>
+            </div>
+          </div>
+          <!-- منطقة aria-live تبقى في شجرة الوصول (فارغة ومخفية بصريًا عبر
+               :empty) كي يُعلَن نصّها فعليًا عند كتابته وقت انتهاء العدّاد -->
+          <p class="countdown__done" id="countdown-done" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── Section 5: LocationSection ───────────────
+         موقع الحفل + زر فتح الخريطة (منطقة شفافة فوق زر التصميم) -->
+    <section id="location" class="scene scene--location" aria-label="موقع الحفل">
+      <div class="scene__canvas reveal reveal--fade-up">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_location.png"
+             alt="شاشة موقع الحفل مع زر فتح الخريطة"
+             width="941" height="1672"
+             loading="lazy" decoding="async" draggable="false">
+
+        <div class="scene__hotspots">
+          <!-- InteractiveHotspot: الرابط والاسم الوصفي يُضبطان من
+               event-data.js (اسم وصفي محايد مؤقت هنا حتى لا تتكرر بيانات
+               المكان في أكثر من ملف) -->
+          <a class="hotspot hotspot--map" id="map-link" href="#"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="فتح موقع القاعة على الخريطة"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── Section 6: ClosingSection ───────────────
+         شاشة الختام -->
+    <section id="closing" class="scene scene--closing" aria-label="ختام الدعوة">
+      <div class="scene__canvas reveal reveal--slow-fade">
+        <img class="scene__layer scene__layer--base"
+             src="assets/images/tawjihi-lavender_screen_closing.png"
+             alt="شاشة ختام الدعوة"
+             width="941" height="1672"
+             loading="lazy" decoding="async" draggable="false">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- بيانات المناسبة (مصدر وحيد) ثم منطق العدّاد ثم منطق الصفحة -->
+  <script src="js/event-data.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/invitation.js" defer></script>
+</body>
+</html>
